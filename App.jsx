@@ -1,6 +1,6 @@
-
 import { useState, useEffect, useMemo, useRef } from "react";
 
+import ButtonGroup from "./ButtonGroup";
 import SearchBar from "./SearchBar";
 import UserTable from "./UserTable";
 
@@ -17,7 +17,7 @@ function App() {
   const searchRef = useRef(null);
   const refreshCount = useRef(0);
 
-  // Fetch Users
+  // Fetch Users from API
   const fetchUsers = async () => {
     try {
       setLoading(true);
@@ -58,14 +58,20 @@ function App() {
 
   }, [users, searchTerm, displayLimit]);
 
-  // Buttons
-  const showAllUsers = () => setDisplayLimit(10);
+  // Button Functions
+  const showAllUsers = () => {
+    setDisplayLimit(10);
+  };
 
-  const showFirstFive = () => setDisplayLimit(5);
+  const showFirstFive = () => {
+    setDisplayLimit(5);
+  };
 
-  const clearUsers = () => setDisplayLimit(0);
+  const clearUsers = () => {
+    setDisplayLimit(0);
+  };
 
-  // Refresh
+  // Refresh Users
   const refreshUsers = () => {
     refreshCount.current += 1;
 
@@ -81,36 +87,21 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-100 p-8">
 
+      {/* Heading */}
       <h1 className="text-3xl font-bold text-center text-indigo-600 mb-8">
         User Management Dashboard
       </h1>
 
+      {/* Main Container */}
       <div className="max-w-6xl mx-auto bg-white p-6 rounded-xl shadow-lg">
 
-        {/* Buttons */}
-        <div className="flex flex-wrap justify-center gap-4 mb-6">
-
-          <button onClick={showAllUsers}
-            className="bg-indigo-600 text-white px-5 py-2 rounded-md">
-            Show All Users
-          </button>
-
-          <button onClick={showFirstFive}
-            className="bg-emerald-600 text-white px-5 py-2 rounded-md">
-            Show First 5
-          </button>
-
-          <button onClick={clearUsers}
-            className="bg-rose-600 text-white px-5 py-2 rounded-md">
-            Clear Table
-          </button>
-
-          <button onClick={refreshUsers}
-            className="bg-gray-700 text-white px-5 py-2 rounded-md">
-            Refresh Users
-          </button>
-
-        </div>
+        {/* ButtonGroup Component */}
+        <ButtonGroup
+          showAllUsers={showAllUsers}
+          showFirstFive={showFirstFive}
+          clearUsers={clearUsers}
+          refreshUsers={refreshUsers}
+        />
 
         {/* SearchBar Component */}
         <SearchBar
@@ -119,14 +110,14 @@ function App() {
           searchRef={searchRef}
         />
 
-        {/* Loading */}
+        {/* Loading Message */}
         {loading && (
           <p className="text-center text-indigo-600 mb-4">
             Loading users...
           </p>
         )}
 
-        {/* Error */}
+        {/* Error Message */}
         {error && (
           <p className="text-center text-red-600 mb-4">
             {error}
@@ -145,6 +136,7 @@ function App() {
         </p>
 
       </div>
+
     </div>
   );
 }
