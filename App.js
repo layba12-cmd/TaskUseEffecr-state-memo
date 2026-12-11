@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 
 function App() {
 
@@ -8,6 +8,10 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // useRef
+  const searchRef = useRef(null);
+  const refreshCount = useRef(0);
 
   // Fetch Users from API
   const fetchUsers = async () => {
@@ -34,8 +38,9 @@ function App() {
     }
   };
 
-  // Fetch data when component loads
+  // Focus search input when component loads
   useEffect(() => {
+    searchRef.current.focus();
     fetchUsers();
   }, []);
 
@@ -66,8 +71,14 @@ function App() {
 
   // Refresh users
   const refreshUsers = () => {
+    refreshCount.current += 1;
+
+    console.log("Refresh clicked:", refreshCount.current);
+
     setSearchTerm("");
     setDisplayLimit(10);
+    searchRef.current.focus();
+
     fetchUsers();
   };
 
@@ -117,6 +128,7 @@ function App() {
 
         {/* Search Field */}
         <input
+          ref={searchRef}
           type="text"
           placeholder="Search users by name..."
           value={searchTerm}
